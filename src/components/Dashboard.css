@@ -1,0 +1,470 @@
+/* Layout */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #f8f9fa;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #ddd;
+}
+
+.logo {
+  color: #007bff;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar nav ul li {
+  padding: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+}
+
+.sidebar nav ul li:hover,
+.sidebar nav ul .active {
+  background: #e9ecef;
+}
+
+.logout-btn {
+  margin-top: 20px;
+  padding: 10px;
+  background: #007bff;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #f1f3f4;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.search-container input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 5px;
+}
+
+.search-icon {
+  margin-right: 5px;
+}
+
+.top-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.profile-pic {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* Content Section */
+.content {
+  padding: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.upload-btn {
+  background: #007bff;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+/* ===== Unified Card Style (PDF & Links) ===== */
+.pdf-grid,
+.link-list,
+.reminder-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.pdf-card,
+.link-card,
+.reminder-card {
+  background: #fff;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.pdf-card:hover,
+.link-card:hover,
+.reminder-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ====================== */
+/* PDF Section */
+/* ====================== */
+.pdf-icon {
+  font-size: 40px;
+  color: red;
+}
+
+.pdf-name {
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* ====================== */
+/* Bookmarked Links Section */
+/* ====================== */
+.link-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0073e6;
+  margin-bottom: 5px;
+}
+
+.link-title:hover {
+  text-decoration: underline;
+}
+
+.link-url {
+  font-size: 13px;
+  color: #555;
+  word-break: break-all;
+  margin-bottom: 10px;
+}
+
+/* ====================== */
+/* Reminders Section */
+/* ====================== */
+.reminder-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.reminder-inputs input,
+.reminder-inputs button {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.reminder-inputs input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+.reminder-inputs input[type="datetime-local"] {
+  min-width: 200px;
+}
+
+.reminder-inputs button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reminder-inputs button:hover {
+  background: #0056b3;
+}
+
+.reminder-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #007bff;
+  word-break: break-word;
+}
+
+.reminder-date {
+  font-size: 13px;
+  color: #555;
+}
+
+.reminder-card .delete-btn {
+  align-self: flex-start;
+  background: #e74c3c;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.reminder-card .delete-btn:hover {
+  background: #c0392b;
+}
+
+/* ====================== */
+/* Shared Action Buttons */
+/* ====================== */
+.pdf-actions,
+.link-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.view-btn,
+.download-btn,
+.delete-btn,
+.open-btn,
+.copy-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: 0.2s;
+  color: white;
+  text-decoration: none;
+}
+
+/* Button colors */
+.view-btn { background: #007bff; }
+.download-btn { background: #28a745; }
+.open-btn { background: #28a745; }
+.copy-btn { background: #6c757d; }
+.delete-btn { background: #dc3545; }
+
+.view-btn:hover { background: #0069d9; }
+.download-btn:hover,
+.open-btn:hover { background: #218838; }
+.copy-btn:hover { background: #5a6268; }
+.delete-btn:hover { background: #c82333; }
+
+/* PDF Preview Popup */
+.pdf-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pdf-preview {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 900px;
+  position: relative;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+/* ====================== */
+/* Notes Section */
+/* ====================== */
+.note-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.note-inputs input,
+.note-inputs textarea {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.note-inputs textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.note-inputs button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.note-inputs button:hover {
+  background: #0056b3;
+}
+
+.note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.note-card {
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease;
+  min-height: 120px;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+}
+
+.note-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #007bff;
+}
+
+.note-card p {
+  font-size: 14px;
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.note-card .delete-btn {
+  align-self: flex-start;
+  background: #dc3545;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.note-card .delete-btn:hover {
+  background: #c82333;
+}
+
+/* ====================== */
+/* Note Preview Popup */
+/* ====================== */
+.note-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.note-preview {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.note-preview h2 {
+  font-size: 18px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.note-preview p {
+  font-size: 14px;
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
